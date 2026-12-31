@@ -49,6 +49,7 @@ in
   boot.kernelModules = [
     "ntsync"
     "gcadapter_oc"
+    "uinput"
   ];
   # for ebpf + alloy
   boot.kernel.sysctl = {
@@ -344,6 +345,10 @@ in
 
       # ntsync for Wine/Proton.
       KERNEL=="ntsync", TAG+="uaccess"
+
+      # uinput for Steam's virtual gamepads. It can fake keyboards too, so libinput ignores it.
+      SUBSYSTEM=="misc", KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"
+      SUBSYSTEM=="input", DEVPATH=="/devices/virtual/input/*", ENV{LIBINPUT_IGNORE_DEVICE}="1"
 
       # RAPL energy counters are root-only (PLATYPUS); only node_exporter gets them.
       SUBSYSTEM=="powercap", KERNEL=="intel-rapl:*", RUN+="${pkgs.coreutils}/bin/chgrp ${config.services.prometheus.exporters.node.group} /sys%p/energy_uj", RUN+="${pkgs.coreutils}/bin/chmod g+r /sys%p/energy_uj"

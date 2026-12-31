@@ -23,6 +23,7 @@ pkgs.runCommand "sealed-steam"
       --gpu-render \
       --device=/dev/ntsync \
       --device=/dev/input \
+      --device=/dev/uinput \
       --net=internet \
       --new-session \
       --dbus-talk=org.freedesktop.DBus \
@@ -34,6 +35,8 @@ pkgs.runCommand "sealed-steam"
       --share-tmp=steam \
       --ro-bind=/nix/store:/nix/store \
       --ro-bind=/sys/devices/system/cpu:/sys/devices/system/cpu \
+      --ro-bind=/sys/class/input:/sys/class/input \
+      --ro-bind=/sys/devices/virtual/input:/sys/devices/virtual/input \
       --set-env=PATH=${pkgs.coreutils}/bin \
       --set-env=NIXOS_XDG_OPEN_USE_PORTAL=1 \
       --set-env=STEAM_EXTRA_COMPAT_TOOLS_PATHS=${pkgs.proton-ge-bin.steamcompattool} \
